@@ -68,6 +68,31 @@ int main() {
          << ", Avg: " << arr3.getAverage() << endl;
     cout << endl;
     
+    cout << "Test 8: Testing copy constructor" << endl;
+    NumberArray arr4(arr2);
+    cout << "Original array: ";
+    arr2.print();
+    cout << "Copied array: ";
+    arr4.print();
+    arr4.setNumber(0, 99.9);
+    cout << "After modifying copy, original: ";
+    arr2.print();
+    cout << "After modifying copy, copied: ";
+    arr4.print();
+    cout << endl;
+    
+    cout << "Test 9: Testing assignment operator" << endl;
+    NumberArray arr5(3);
+    arr5.setNumber(0, 1.1);
+    arr5.setNumber(1, 2.2);
+    arr5.setNumber(2, 3.3);
+    cout << "Before assignment: ";
+    arr5.print();
+    arr5 = arr1;
+    cout << "After assignment from arr1: ";
+    arr5.print();
+    cout << endl;
+    
     cout << "=== All tests completed successfully! ===" << endl;
     
     return 0;

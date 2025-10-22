@@ -17,6 +17,29 @@ NumberArray::NumberArray(int size) {
     }
 }
 
+NumberArray::NumberArray(const NumberArray& other) {
+    size = other.size;
+    arr = new double[size];
+    
+    for (int i = 0; i < size; i++) {
+        arr[i] = other.arr[i];
+    }
+}
+
+NumberArray& NumberArray::operator=(const NumberArray& other) {
+    if (this != &other) {
+        delete[] arr;
+        
+        size = other.size;
+        arr = new double[size];
+        
+        for (int i = 0; i < size; i++) {
+            arr[i] = other.arr[i];
+        }
+    }
+    return *this;
+}
+
 NumberArray::~NumberArray() {
     delete[] arr;
 }

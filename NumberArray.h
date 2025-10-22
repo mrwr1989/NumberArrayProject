@@ -14,6 +14,8 @@ private:
 
 public:
     NumberArray(int size = MAX_SIZE);          // Constructor with default size
+    NumberArray(const NumberArray& other);     // Copy constructor
+    NumberArray& operator=(const NumberArray& other);  // Assignment operator
     ~NumberArray();                            // Destructor
 
     void setNumber(int index, double value);   // Store number at index
